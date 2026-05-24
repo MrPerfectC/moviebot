@@ -83,9 +83,19 @@ async def start(client: Client, message: Message):
     if support_link:
         row2.append(InlineKeyboardButton(f"💬 {SUPPORT_NAME}", url=support_link))
 
+    row3 = [
+        InlineKeyboardButton("🇮🇳 Malayalam", switch_inline_query_current_chat="Malayalam"),
+        InlineKeyboardButton("🟠 Hindi", switch_inline_query_current_chat="Hindi"),
+    ]
+    row4 = [
+        InlineKeyboardButton("🔞 18+", switch_inline_query_current_chat="18+"),
+    ]
+
     buttons = [row1]
     if row2:
         buttons.append(row2)
+    buttons.append(row3)
+    buttons.append(row4)
 
     await message.reply(
         f"👋 Hello **{user.first_name}**!\n\n"
